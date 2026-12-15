@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Receipt {{receiptNo}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="receipt-page">
+<div class="receipt-print">
+    <header class="receipt-header">
+        <div>
+            <h1>Hospital Management Demo</h1>
+            <p>Payment receipt</p>
+        </div>
+        <div class="receipt-number">
+            <strong>Receipt {{receiptNo}}</strong>
+            <span>{{paidOn}}</span>
+        </div>
+    </header>
+
+    <dl class="details receipt-details">
+        <dt>Patient</dt><dd>{{patient}}</dd>
+        <dt>Visit</dt><dd>{{visit}}</dd>
+        <dt>Method</dt><dd>{{method}}</dd>
+        <dt>Amount paid</dt><dd class="amount">{{amount}}</dd>
+    </dl>
+
+    <h2>Bill summary</h2>
+    <dl class="details receipt-details">
+        <dt>Bill total</dt><dd>{{total}}</dd>
+        <dt>Insurance coverage</dt><dd>{{covered}}</dd>
+        <dt>Cash paid to date</dt><dd>{{cashPaid}}</dd>
+        <dt>Insurance paid to date</dt><dd>{{insurancePaid}}</dd>
+        <dt>Balance</dt><dd>{{balance}}</dd>
+    </dl>
+
+    <p class="receipt-note">This receipt is a record of one payment. Bills are not printable.</p>
+    <button type="button" class="print-button" onclick="window.print()">Print</button>
+</div>
+</body>
+</html>

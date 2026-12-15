@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"hospital"},{"l":"hospital.config"},{"l":"hospital.dao"},{"l":"hospital.db"},{"l":"hospital.error"},{"l":"hospital.model"},{"l":"hospital.service"},{"l":"hospital.web"},{"l":"hospital.web.screen"}];updateSearchResults();

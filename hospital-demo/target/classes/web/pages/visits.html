@@ -1,0 +1,71 @@
+<section class="card">
+    <h2>Open visit</h2>
+    <form method="post" action="/visits/open">
+        <div class="grid three">
+            <label>Patient<select name="patientId" required>{{patientOptions}}</select></label>
+            <label>Visit type<select name="visitType" required>{{visitTypeOptions}}</select></label>
+            <label>Visit date<input type="date" name="visitDate"></label>
+        </div>
+        <div class="grid two">
+            <label>Emergency priority<select name="priorityLevel">{{priorityOptions}}</select></label>
+            <label>Reason<input type="text" name="reason" maxlength="255"></label>
+        </div>
+        <p class="hint">Only emergency visits may have a priority. A blank visit date means today.</p>
+        <button type="submit">Open visit</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Visits</h2>
+    {{openVisitRows}}
+</section>
+
+<section class="card">
+    <h2>Selected visit</h2>
+    {{selectedVisitPanel}}
+</section>
+
+<div class="grid two">
+    <section class="card">
+        <h2>Admit</h2>
+        <form method="post" action="/visits/admit">
+            <label>Visit ID<input type="number" name="visitId" min="1" value="{{selectedVisitId}}" required></label>
+            <label>Free bed<select name="bedId" required>{{freeBedRows}}</select></label>
+            <label>Admission date<input type="date" name="admittedOn"></label>
+            <button type="submit">Admit visit</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Assign staff</h2>
+        <form method="post" action="/clinical/assign">
+            <label>Visit ID<input type="number" name="visitId" min="1" value="{{selectedVisitId}}" required></label>
+            <label>Staff member<select name="staffId" required>{{staffOptions}}</select></label>
+            <button type="submit">Assign staff</button>
+        </form>
+    </section>
+</div>
+
+<div class="grid two">
+    <section class="card">
+        <h2>Discharge</h2>
+        <form method="post" action="/visits/discharge">
+            <label>Visit ID<input type="number" name="visitId" min="1" value="{{selectedVisitId}}" required></label>
+            <label>Discharge date<input type="date" name="dischargedOn"></label>
+            <label>Emergency outcome<select name="disposition">{{dispositionOptions}}</select></label>
+            <button type="submit">Discharge and bill</button>
+        </form>
+        <p class="hint">Emergency outcomes on discharge are admitted, died, or referred. Same-day inpatients become outpatients.</p>
+    </section>
+
+    <section class="card">
+        <h2>Close without admission</h2>
+        <form method="post" action="/visits/close">
+            <label>Visit ID<input type="number" name="visitId" min="1" value="{{selectedVisitId}}" required></label>
+            <label>Close date<input type="date" name="closeDate"></label>
+            <label>Emergency outcome<select name="disposition">{{closeDispositionOptions}}</select></label>
+            <button type="submit">Close and bill</button>
+        </form>
+        <p class="hint">Emergency close requires released, died, or referred. Admitted visits must be discharged.</p>
+    </section>
+</div>

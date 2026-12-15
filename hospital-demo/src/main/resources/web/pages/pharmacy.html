@@ -1,0 +1,26 @@
+<section class="card">
+    <h2>Choose visit</h2>
+    <form method="get" action="/pharmacy" class="inline-form">
+        <label>Visit<select name="visit">{{visitOptions}}</select></label>
+        <button type="submit">Show visit</button>
+    </form>
+    {{visitPanel}}
+</section>
+
+<section class="card">
+    <h2>Dispense drug</h2>
+    <form method="post" action="/pharmacy/dispense">
+        <input type="hidden" name="visitId" value="{{selectedVisitId}}">
+        <div class="grid three">
+            <label>Drug<select name="drugId" required>{{drugOptions}}</select></label>
+            <label>Quantity<input type="number" name="quantity" min="1" value="1" required></label>
+            <label>Date<input type="date" name="dispensedOn"></label>
+        </div>
+        <button type="submit">Dispense</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Dispensed drugs</h2>
+    {{dispensedRows}}
+</section>

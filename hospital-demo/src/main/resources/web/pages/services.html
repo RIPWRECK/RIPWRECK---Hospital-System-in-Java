@@ -1,0 +1,26 @@
+<section class="card">
+    <h2>Choose visit</h2>
+    <form method="get" action="/services" class="inline-form">
+        <label>Visit<select name="visit">{{visitOptions}}</select></label>
+        <button type="submit">Show visit</button>
+    </form>
+    {{visitPanel}}
+</section>
+
+<section class="card">
+    <h2>Record service</h2>
+    <form method="post" action="/services/record">
+        <input type="hidden" name="visitId" value="{{selectedVisitId}}">
+        <div class="grid three">
+            <label>Service<select name="serviceId" required>{{serviceOptions}}</select></label>
+            <label>Performed by<select name="performedBy" required>{{staffOptions}}</select></label>
+            <label>Quantity<input type="number" name="quantity" min="1" value="1" required></label>
+        </div>
+        <button type="submit">Record service</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Performed services</h2>
+    {{performedRows}}
+</section>

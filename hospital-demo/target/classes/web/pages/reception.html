@@ -1,0 +1,69 @@
+<section class="card">
+    <h2>Patient search</h2>
+    <form method="get" action="/reception" class="inline-form">
+        <label>Search by ID, name, or phone
+            <input type="search" name="q" value="{{searchQuery}}" placeholder="P-0001, Amina, 0711…">
+        </label>
+        <button type="submit">Search</button>
+    </form>
+    {{patientRows}}
+</section>
+
+<div class="grid two">
+    <section class="card">
+        <h2>Register patient</h2>
+        <form method="post" action="/reception/patient">
+            <div class="grid two">
+                <label>First name<input type="text" name="firstName" required maxlength="50"></label>
+                <label>Last name<input type="text" name="lastName" required maxlength="50"></label>
+            </div>
+            <div class="grid three">
+                <label>Date of birth<input type="date" name="dateOfBirth" required></label>
+                <label>Gender<select name="gender" required>
+                    <option value="F">Female</option>
+                    <option value="M">Male</option>
+                    <option value="OTHER">Other</option>
+                </select></label>
+                <label>Phone<input type="text" name="phone" maxlength="20"></label>
+            </div>
+            <label>Payment method<select name="paymentMethod" required>{{paymentMethodOptions}}</select></label>
+            <div class="grid two">
+                <label>Insurance number<input type="text" name="insuranceNumber" maxlength="30"></label>
+                <label>Insurance company<input type="text" name="insuranceCompany" maxlength="80"></label>
+            </div>
+            <p class="hint">Insurance number and company are required for insurance patients and must be empty for cash patients.</p>
+            <button type="submit">Register patient</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Register staff</h2>
+        <form method="post" action="/reception/staff">
+            <div class="grid two">
+                <label>First name<input type="text" name="firstName" required maxlength="50"></label>
+                <label>Last name<input type="text" name="lastName" required maxlength="50"></label>
+            </div>
+            <div class="grid three">
+                <label>Date of birth<input type="date" name="dateOfBirth" required></label>
+                <label>Gender<select name="gender" required>
+                    <option value="F">Female</option>
+                    <option value="M">Male</option>
+                    <option value="OTHER">Other</option>
+                </select></label>
+                <label>Phone<input type="text" name="phone" maxlength="20"></label>
+            </div>
+            <div class="grid two">
+                <label>Staff type<select name="staffType" required>{{staffTypeOptions}}</select></label>
+                <label>Licence number<input type="text" name="licenceNumber" required maxlength="30"></label>
+            </div>
+            <div class="grid three">
+                <label>Doctor type<select name="doctorType">{{doctorTypeOptions}}</select></label>
+                <label>Specialty<select name="specialtyId">{{specialtyOptions}}</select></label>
+                <label>Nursing unit<select name="nurseUnit">{{nurseUnitOptions}}</select></label>
+            </div>
+            <label>Hire date<input type="date" name="hiredOn" required></label>
+            <p class="hint">Doctors need a doctor type and specialty. Nurses need a unit. Other staff must leave those blank.</p>
+            <button type="submit">Register staff member</button>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,106 @@
+<section class="card">
+    <h2>Drugs</h2>
+    {{drugRows}}
+    <h3>{{drugHeading}}</h3>
+    <form method="post" action="/catalogues/drug">
+        <input type="hidden" name="drugId" value="{{drugId}}">
+        <div class="grid four">
+            <label>Name<input type="text" name="name" required maxlength="80" value="{{drugName}}"></label>
+            <label>Unit<input type="text" name="unit" required maxlength="20" value="{{drugUnit}}"></label>
+            <label>Unit price<input type="number" name="unitPrice" min="0" step="0.01" required value="{{drugUnitPrice}}"></label>
+            <label>Stock<input type="number" name="stockQuantity" min="0" step="1" required value="{{drugStock}}"></label>
+        </div>
+        <button type="submit">{{drugSubmitLabel}}</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Services</h2>
+    {{serviceRows}}
+    <h3>{{serviceHeading}}</h3>
+    <form method="post" action="/catalogues/service">
+        <input type="hidden" name="serviceId" value="{{serviceId}}">
+        <div class="grid three">
+            <label>Code<input type="text" name="code" required maxlength="20" value="{{serviceCode}}"></label>
+            <label>Name<input type="text" name="name" required maxlength="80" value="{{serviceName}}"></label>
+            <label>Category<select name="category" required>{{serviceCategoryOptions}}</select></label>
+        </div>
+        <div class="grid two">
+            <label>Sub-category<input type="text" name="subCategory" maxlength="50" value="{{serviceSubCategory}}"></label>
+            <label>Price<input type="number" name="price" min="0" step="0.01" required value="{{servicePrice}}"></label>
+        </div>
+        <button type="submit">{{serviceSubmitLabel}}</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Specialties</h2>
+    {{specialtyRows}}
+    <h3>{{specialtyHeading}}</h3>
+    <form method="post" action="/catalogues/specialty">
+        <input type="hidden" name="specialtyId" value="{{specialtyId}}">
+        <div class="grid two">
+            <label>Name<input type="text" name="name" required maxlength="80" value="{{specialtyName}}"></label>
+            <label>Consultation fee<input type="number" name="consultationFee" min="0" step="0.01" required value="{{specialtyFee}}"></label>
+        </div>
+        <button type="submit">{{specialtySubmitLabel}}</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Wards</h2>
+    {{wardRows}}
+    <h3>{{wardHeading}}</h3>
+    <form method="post" action="/catalogues/ward">
+        <input type="hidden" name="wardId" value="{{wardId}}">
+        <div class="grid four">
+            <label>Name<input type="text" name="name" required maxlength="80" value="{{wardName}}"></label>
+            <label>Comfort tier<select name="comfortTier" required>{{comfortOptions}}</select></label>
+            <label>Severity tier<select name="severityTier" required>{{severityOptions}}</select></label>
+            <label>Beds per room<input type="number" name="bedsPerRoom" min="1" max="100" step="1" required value="{{wardBeds}}"></label>
+        </div>
+        <p class="hint">{{wardRateHint}}</p>
+        <button type="submit">{{wardSubmitLabel}}</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Beds</h2>
+    {{bedRows}}
+    <h3>{{bedHeading}}</h3>
+    <form method="post" action="/catalogues/bed">
+        <input type="hidden" name="bedId" value="{{bedId}}">
+        <div class="grid two">
+            <label>Ward<select name="wardId" required>{{wardOptions}}</select></label>
+            <label>Bed label<input type="text" name="bedLabel" required maxlength="20" value="{{bedLabel}}"></label>
+        </div>
+        <button type="submit">{{bedSubmitLabel}}</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Bed rates</h2>
+    {{rateRows}}
+    <h3>{{rateHeading}}</h3>
+    <form method="post" action="/catalogues/bed-rate">
+        <div class="grid three">
+            <label>Comfort tier<select name="comfortTier" required>{{rateComfortOptions}}</select></label>
+            <label>Severity tier<select name="severityTier" required>{{rateSeverityOptions}}</select></label>
+            <label>Nightly rate<input type="number" name="dailyRate" min="0" step="0.01" required value="{{rateDailyRate}}"></label>
+        </div>
+        <button type="submit">Update bed rate</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Billing settings</h2>
+    {{settingRows}}
+    <h3>{{settingHeading}}</h3>
+    <form method="post" action="/catalogues/setting">
+        <div class="grid two">
+            <label>Setting<select name="settingKey" required>{{settingOptions}}</select></label>
+            <label>Value (0–100)<input type="number" name="settingValue" min="0" max="100" step="0.01" required value="{{settingValue}}"></label>
+        </div>
+        <button type="submit">Update setting</button>
+    </form>
+</section>

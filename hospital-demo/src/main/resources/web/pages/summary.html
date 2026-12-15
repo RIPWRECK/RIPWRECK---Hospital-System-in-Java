@@ -1,0 +1,23 @@
+<section class="card">
+    <h2>Available services</h2>
+    {{serviceRows}}
+</section>
+
+<section class="card">
+    <h2>Unpaid and partial bills</h2>
+    {{unpaidRows}}
+</section>
+
+<section class="card">
+    <h2>Patient receipt lookup</h2>
+    <form method="get" action="/summary" class="inline-form">
+        <label>Search patients<input type="search" name="q" value="{{searchQuery}}" placeholder="ID, name, or phone"></label>
+        <button type="submit">Search</button>
+    </form>
+    <form method="get" action="/summary" class="inline-form">
+        <label>Patient<select name="patient">{{patientOptions}}</select></label>
+        <button type="submit">Show receipts</button>
+    </form>
+    <p class="hint">Selected patient: {{selectedPatient}}</p>
+    {{receiptRows}}
+</section>

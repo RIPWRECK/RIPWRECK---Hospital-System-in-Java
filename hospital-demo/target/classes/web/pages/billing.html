@@ -1,0 +1,34 @@
+<section class="card">
+    <h2>Choose visit</h2>
+    <form method="get" action="/billing" class="inline-form">
+        <label>Visit<select name="visit">{{visitOptions}}</select></label>
+        <button type="submit">Show visit</button>
+    </form>
+    {{visitPanel}}
+</section>
+
+<section class="card">
+    <h2>Bill</h2>
+    {{billPanel}}
+</section>
+
+<section class="card">
+    <h2>Bill lines</h2>
+    {{itemRows}}
+</section>
+
+<div class="grid two">
+    <section class="card">
+        <h2>Insurance coverage</h2>
+        {{coverageForm}}
+    </section>
+    <section class="card">
+        <h2>Record payment</h2>
+        {{paymentForm}}
+    </section>
+</div>
+
+<section class="card">
+    <h2>Payments and receipts</h2>
+    {{paymentRows}}
+</section>

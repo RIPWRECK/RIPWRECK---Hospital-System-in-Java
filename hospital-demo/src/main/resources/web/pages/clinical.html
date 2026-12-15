@@ -1,0 +1,46 @@
+<section class="card">
+    <h2>Choose visit</h2>
+    <form method="get" action="/clinical" class="inline-form">
+        <label>Visit<select name="visit">{{visitOptions}}</select></label>
+        <button type="submit">Show visit</button>
+    </form>
+    {{visitPanel}}
+</section>
+
+<div class="grid two">
+    <section class="card">
+        <h2>Assign staff</h2>
+        <form method="post" action="/clinical/assign">
+            <input type="hidden" name="visitId" value="{{selectedVisitId}}">
+            <label>Staff member<select name="staffId" required>{{staffOptions}}</select></label>
+            <button type="submit">Assign</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Record consultation</h2>
+        <form method="post" action="/clinical/consultation">
+            <input type="hidden" name="visitId" value="{{selectedVisitId}}">
+            <label>Consulting doctor<select name="doctorId" required>{{doctorOptions}}</select></label>
+            <label>Date<input type="date" name="consultedOn"></label>
+            <button type="submit">Record consultation</button>
+        </form>
+        <p class="hint">Only general and specialist doctors can record consultations. Their current specialty fee is snapshotted.</p>
+    </section>
+</div>
+
+<section class="card">
+    <h2>Medical record</h2>
+    {{medicalForm}}
+</section>
+
+<div class="grid two">
+    <section class="card">
+        <h2>Consultations</h2>
+        {{consultationRows}}
+    </section>
+    <section class="card">
+        <h2>Assignments</h2>
+        {{assignmentRows}}
+    </section>
+</div>
